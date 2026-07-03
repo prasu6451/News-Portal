@@ -53,8 +53,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } else {
                 // Compile clean slug
                 $slugSource = $slugSource ?: $name;
-                $slug = strtolower(trim(preg_replace('/[^A-Za-z0-9-]+/', '-', $slugSource)));
-                $slug = rtrim($slug, '-');
+                // UTF-8 friendly slug builder supporting Assamese characters
+                $slug = mb_strtolower(trim(preg_replace('/[^\p{L}\p{N}]+/u', '-', $slugSource)), 'UTF-8');
+                $slug = trim($slug, '-');
+                if (empty($slug)) {
+                    $slug = 'category-' . time();
+                }
 
                 // Check slug uniqueness
                 try {

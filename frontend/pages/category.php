@@ -104,8 +104,12 @@ require_once dirname(dirname(__FILE__)) . '/includes/header.php';
         <?php else: ?>
             <?php foreach ($articles as $post): ?>
                 <article class="bg-white border border-slate-200 dark:border-slate-800 dark:bg-slate-950/20 rounded-xl overflow-hidden shadow-sm flex flex-col justify-between group">
-                    <div class="aspect-video w-full bg-slate-900 flex items-center justify-center text-white relative">
-                        <i class="fa-regular fa-image text-3xl text-indigo-500/20"></i>
+                    <div class="aspect-video w-full bg-slate-900 flex items-center justify-center text-white relative overflow-hidden">
+                        <?php if (!empty($post['featured_image']) && file_exists(UPLOAD_DIR_ABS . 'news/' . $post['featured_image'])): ?>
+                            <img src="<?php echo UPLOAD_URL_NEWS . esc($post['featured_image']); ?>" alt="<?php echo esc($post['title']); ?>" class="absolute inset-0 w-full h-full object-cover">
+                        <?php else: ?>
+                            <i class="fa-regular fa-image text-3xl text-indigo-500/20"></i>
+                        <?php endif; ?>
                     </div>
                     <div class="p-5 flex-1 flex flex-col justify-between gap-4">
                         <div class="space-y-2">

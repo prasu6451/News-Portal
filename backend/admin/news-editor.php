@@ -95,14 +95,12 @@ try {
 
             <!-- Content Area -->
             <div>
-                <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Full Article content *</label>
-                <!-- Simple rich HTML content helper instructions -->
-                <div class="text-[10px] text-slate-400 mb-2 border border-dashed p-2 rounded dark:border-slate-850 flex gap-2 items-center">
-                    <i class="fa-solid fa-circle-info text-indigo-500"></i>
-                    <span>HTML Editor: You can write standard HTML elements (e.g. <code>&lt;p&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;ul&gt;</code>) directly.</span>
+                <label class="block text-xs font-semibold text-slate-550 dark:text-slate-400 mb-2">Full Article Content *</label>
+                <!-- CKEditor light stylesheet content wrapper override (forces dark text inside editor) -->
+                <div class="text-slate-900">
+                    <textarea name="content" id="articleBodyContent" rows="16" placeholder="Write full content here..." required 
+                        class="w-full p-4 font-mono text-xs border border-slate-300 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-brand-500"><?php echo $article ? esc($article['content']) : ''; ?></textarea>
                 </div>
-                <textarea name="content" id="articleBodyContent" rows="16" placeholder="Write full content here..." required 
-                    class="w-full p-4 font-mono text-xs border border-slate-300 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-brand-500"><?php echo $article ? esc($article['content']) : ''; ?></textarea>
             </div>
         </div>
 
@@ -302,8 +300,21 @@ try {
     </div>
 </div>
 
+<script src="https://cdn.ckeditor.com/ckeditor5/36.0.1/classic/ckeditor.js"></script>
 <script>
+    let myEditor;
     document.addEventListener("DOMContentLoaded", function() {
+        // Initialize Classic WYSIWYG CKEditor
+        ClassicEditor
+            .create(document.querySelector('#articleBodyContent'), {
+                toolbar: [ 'heading', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList', 'blockQuote', 'undo', 'redo' ]
+            })
+            .then(editor => {
+                myEditor = editor;
+            })
+            .catch(error => {
+                console.error('Rich Editor load failure:', error);
+            });
         // Dynamic breadcrumb
         document.getElementById('breadcrumbCurrentPage').innerText = '<?php echo $articleId > 0 ? "Edit Article" : "Create Article"; ?>';
 
@@ -350,6 +361,11 @@ try {
         const editorForm = document.getElementById('newsEditorForm');
         editorForm.addEventListener('submit', function(e) {
             e.preventDefault();
+
+            // Synchronize WYSIWYG editor state into underlying textarea element
+            if (myEditor) {
+                document.getElementById('articleBodyContent').value = myEditor.getData();
+            }
 
             // Fetch checkbox arrays
             const formData = new FormData(editorForm);

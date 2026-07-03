@@ -162,11 +162,11 @@ try {
         FROM news n 
         JOIN categories c ON n.category_id = c.id 
         JOIN users u ON n.user_id = u.id 
-        WHERE n.status = 'published' AND n.id != ?
+        WHERE n.status = 'published' AND n.id != :hero_id
         ORDER BY n.publish_date DESC LIMIT :limit
     ");
     $latestStmt->bindValue(':limit', $limit, PDO::PARAM_INT);
-    $latestStmt->bindValue(1, $heroId, PDO::PARAM_INT);
+    $latestStmt->bindValue(':hero_id', $heroId, PDO::PARAM_INT);
     $latestStmt->execute();
     $latestArticles = $latestStmt->fetchAll();
 
@@ -193,9 +193,13 @@ try {
                 <div class="relative group overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm aspect-video bg-slate-100 dark:bg-slate-950">
                     <!-- Image placeholder seeder checks -->
                     <div class="w-full h-full flex items-center justify-center bg-gradient-to-tr from-slate-950 to-slate-900 text-white relative">
-                        <!-- Simulated article images using dynamic icons/gradients -->
+                        <?php if (!empty($heroArticle['featured_image']) && file_exists(UPLOAD_DIR_ABS . 'news/' . $heroArticle['featured_image'])): ?>
+                            <img src="<?php echo UPLOAD_URL_NEWS . esc($heroArticle['featured_image']); ?>" alt="<?php echo esc($heroArticle['title']); ?>" class="absolute inset-0 w-full h-full object-cover">
+                        <?php else: ?>
+                            <!-- Simulated article images using dynamic icons/gradients -->
+                            <i class="fa-solid fa-feather-pointed text-5xl text-indigo-400/50 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></i>
+                        <?php endif; ?>
                         <div class="absolute inset-0 bg-indigo-950/40 mix-blend-multiply transition-opacity group-hover:opacity-30"></div>
-                        <i class="fa-solid fa-feather-pointed text-5xl text-indigo-400/50 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></i>
                         
                         <!-- Article details overlaid on image -->
                         <div class="absolute bottom-0 left-0 right-0 p-6 sm:p-8 bg-gradient-to-t from-slate-950 via-slate-950/80 to-transparent flex flex-col gap-2">
@@ -261,7 +265,11 @@ try {
                 <?php foreach ($featuredArticles as $sec): ?>
                     <div class="space-y-3 group">
                         <div class="aspect-video rounded-xl bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-white relative overflow-hidden shadow-sm">
-                            <i class="fa-solid fa-newspaper text-3xl text-indigo-500/30"></i>
+                            <?php if (!empty($sec['featured_image']) && file_exists(UPLOAD_DIR_ABS . 'news/' . $sec['featured_image'])): ?>
+                                <img src="<?php echo UPLOAD_URL_NEWS . esc($sec['featured_image']); ?>" alt="<?php echo esc($sec['title']); ?>" class="absolute inset-0 w-full h-full object-cover">
+                            <?php else: ?>
+                                <i class="fa-solid fa-newspaper text-3xl text-indigo-500/30"></i>
+                            <?php endif; ?>
                             <div class="absolute inset-0 bg-indigo-950/20 mix-blend-multiply"></div>
                         </div>
                         <div class="space-y-1.5">
@@ -296,7 +304,11 @@ try {
                     <?php foreach ($latestArticles as $post): ?>
                         <article class="flex flex-col sm:flex-row gap-6 p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-350 dark:hover:border-slate-700 transition-all shadow-sm">
                             <div class="sm:w-1/3 aspect-video shrink-0 bg-slate-900 rounded-lg flex items-center justify-center text-white relative overflow-hidden">
-                                <i class="fa-regular fa-image text-2xl text-indigo-500/20"></i>
+                                <?php if (!empty($post['featured_image']) && file_exists(UPLOAD_DIR_ABS . 'news/' . $post['featured_image'])): ?>
+                                    <img src="<?php echo UPLOAD_URL_NEWS . esc($post['featured_image']); ?>" alt="<?php echo esc($post['title']); ?>" class="absolute inset-0 w-full h-full object-cover">
+                                <?php else: ?>
+                                    <i class="fa-regular fa-image text-2xl text-indigo-500/20"></i>
+                                <?php endif; ?>
                             </div>
                             <div class="flex-1 flex flex-col justify-between gap-2">
                                 <div class="space-y-1">

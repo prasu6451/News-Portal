@@ -17,26 +17,41 @@ if (count(get_included_files()) === 1) {
 
     <!-- Global Admin UI Scripts -->
     <script>
-        // 1. Collapsible Sidebar Logic
+        // 1. Collapsible & Responsive Sidebar Logic
         const sidebarToggle = document.getElementById('sidebarToggle');
         const adminSidebar = document.getElementById('adminSidebar');
         const sidebarTexts = document.querySelectorAll('.sidebar-text');
 
-        // Check if sidebar has collapsed state cached
-        if (localStorage.getItem('sidebar-collapsed') === 'true') {
-            adminSidebar.classList.replace('w-64', 'w-16');
-            sidebarTexts.forEach(el => el.classList.add('hidden'));
-        }
-
-        sidebarToggle.addEventListener('click', () => {
-            if (adminSidebar.classList.contains('w-64')) {
+        // Check if sidebar has collapsed state cached for desktop viewports
+        if (window.innerWidth >= 1024) {
+            if (localStorage.getItem('sidebar-collapsed') === 'true') {
                 adminSidebar.classList.replace('w-64', 'w-16');
                 sidebarTexts.forEach(el => el.classList.add('hidden'));
-                localStorage.setItem('sidebar-collapsed', 'true');
+            }
+        }
+
+        sidebarToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (window.innerWidth < 1024) {
+                // Mobile layout toggling using translate offsets
+                if (adminSidebar.classList.contains('-translate-x-full')) {
+                    adminSidebar.classList.remove('-translate-x-full');
+                    adminSidebar.classList.add('translate-x-0');
+                } else {
+                    adminSidebar.classList.remove('translate-x-0');
+                    adminSidebar.classList.add('-translate-x-full');
+                }
             } else {
-                adminSidebar.classList.replace('w-16', 'w-64');
-                sidebarTexts.forEach(el => el.classList.remove('hidden'));
-                localStorage.setItem('sidebar-collapsed', 'false');
+                // Desktop toggling
+                if (adminSidebar.classList.contains('w-64')) {
+                    adminSidebar.classList.replace('w-64', 'w-16');
+                    sidebarTexts.forEach(el => el.classList.add('hidden'));
+                    localStorage.setItem('sidebar-collapsed', 'true');
+                } else {
+                    adminSidebar.classList.replace('w-16', 'w-64');
+                    sidebarTexts.forEach(el => el.classList.remove('hidden'));
+                    localStorage.setItem('sidebar-collapsed', 'false');
+                }
             }
             // Trigger layout recalculation if needed for charts
             if (typeof myVisitorChart !== 'undefined') {
@@ -93,10 +108,17 @@ if (count(get_included_files()) === 1) {
             });
         }
 
-        // 5. Close Dropdowns on Click Outside
-        window.addEventListener('click', () => {
+        // 5. Close Dropdowns & Mobile Sidebar on Click Outside
+        window.addEventListener('click', (e) => {
             if (userProfileMenu) userProfileMenu.classList.add('hidden');
             if (notificationsMenu) notificationsMenu.classList.add('hidden');
+            
+            if (window.innerWidth < 1024) {
+                if (!adminSidebar.contains(e.target) && e.target !== sidebarToggle && !sidebarToggle.contains(e.target)) {
+                    adminSidebar.classList.remove('translate-x-0');
+                    adminSidebar.classList.add('-translate-x-full');
+                }
+            }
         });
     </script>
 </body>

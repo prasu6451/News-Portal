@@ -23,7 +23,7 @@ function is_active($pages) {
 }
 ?>
 <!-- Sidebar Container -->
-<aside id="adminSidebar" class="w-64 bg-white dark:bg-slate-950 border-r border-slate-200 dark:border-slate-800 flex flex-col h-full z-50 transition-all duration-300 shrink-0">
+<aside id="adminSidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-64 -translate-x-full lg:translate-x-0 bg-white dark:bg-slate-950 border-r border-slate-200 dark:border-slate-800 flex flex-col h-full transition-all duration-300 shrink-0 shadow-lg lg:shadow-none">
     <!-- Brand / Title -->
     <div class="h-16 flex items-center justify-between px-6 border-b border-slate-200 dark:border-slate-800 shrink-0">
         <a href="<?php echo BASE_URL; ?>/backend/admin/dashboard.php" class="flex items-center gap-2 font-bold text-lg text-indigo-600 dark:text-indigo-400">

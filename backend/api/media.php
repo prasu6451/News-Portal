@@ -57,9 +57,13 @@ try {
         }
 
         // Validate MIME type against extension
-        $finfo = finfo_open(FILEINFO_MIME_TYPE);
-        $mime = finfo_file($finfo, $file['tmp_name']);
-        finfo_close($finfo);
+        if (function_exists('finfo_open')) {
+            $finfo = finfo_open(FILEINFO_MIME_TYPE);
+            $mime = finfo_file($finfo, $file['tmp_name']);
+            finfo_close($finfo);
+        } else {
+            $mime = $file['type'];
+        }
 
         $allowedMimes = [
             'image/jpeg', 'image/png', 'image/gif', 'image/webp', 'application/pdf'

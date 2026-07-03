@@ -148,7 +148,11 @@ require_once dirname(dirname(__FILE__)) . '/includes/header.php';
 
             <!-- Featured Image Cover -->
             <div class="aspect-video rounded-xl bg-slate-900 overflow-hidden flex items-center justify-center text-white relative shadow-sm border border-slate-200 dark:border-slate-800">
-                <i class="fa-solid fa-feather-pointed text-6xl text-indigo-500/20 absolute"></i>
+                <?php if (!empty($article['featured_image']) && file_exists(UPLOAD_DIR_ABS . 'news/' . $article['featured_image'])): ?>
+                    <img src="<?php echo UPLOAD_URL_NEWS . esc($article['featured_image']); ?>" alt="<?php echo esc($article['title']); ?>" class="absolute inset-0 w-full h-full object-cover">
+                <?php else: ?>
+                    <i class="fa-solid fa-feather-pointed text-6xl text-indigo-500/20 absolute"></i>
+                <?php endif; ?>
                 <div class="absolute inset-0 bg-indigo-950/10 mix-blend-multiply"></div>
             </div>
 

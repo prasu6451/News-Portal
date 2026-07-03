@@ -99,9 +99,12 @@ try {
             $status = 'published';
         }
 
-        // Generate dynamic unique Slug
-        $slugSource = strtolower(trim(preg_replace('/[^A-Za-z0-9-]+/', '-', $title)));
-        $slug = rtrim($slugSource, '-');
+        // Generate dynamic unique Slug (UTF-8 friendly to support Assamese)
+        $slugSource = mb_strtolower(trim(preg_replace('/[^\p{L}\p{N}]+/u', '-', $title)), 'UTF-8');
+        $slug = trim($slugSource, '-');
+        if (empty($slug)) {
+            $slug = 'post-' . time();
+        }
 
         // Verify slug uniqueness
         $slugStmt = $pdo->prepare("SELECT id FROM news WHERE slug = ? AND id != ? LIMIT 1");
