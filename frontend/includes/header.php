@@ -32,7 +32,7 @@ try {
 $activeTicker = null;
 try {
     $tickerStmt = $pdo->query("
-        SELECT b.title, n.slug 
+        SELECT b.title, n.id, n.slug, n.publish_date, n.created_at 
         FROM breaking_news b 
         LEFT JOIN news n ON b.news_id = n.id 
         WHERE b.status = 'active' AND (NOW() BETWEEN b.start_time AND b.end_time) 
@@ -113,8 +113,8 @@ try {
             <div class="max-w-7xl mx-auto flex items-center gap-3">
                 <span class="bg-red-500 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded tracking-wider shrink-0 animate-pulse">Breaking News</span>
                 <p class="truncate flex-1">
-                    <?php if ($activeTicker['slug']): ?>
-                        <a href="<?php echo BASE_URL . '/news/' . esc($activeTicker['slug']); ?>" class="hover:underline"><?php echo esc($activeTicker['title']); ?></a>
+                    <?php if (isset($activeTicker['id']) && $activeTicker['id'] > 0): ?>
+                        <a href="<?php echo get_news_url($activeTicker); ?>" class="hover:underline"><?php echo esc($activeTicker['title']); ?></a>
                     <?php else: ?>
                         <?php echo esc($activeTicker['title']); ?>
                     <?php endif; ?>

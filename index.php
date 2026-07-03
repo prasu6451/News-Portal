@@ -39,9 +39,9 @@ if ($route === '') {
     // Homepage
     include __DIR__ . '/frontend/pages/home.php';
 } 
-elseif (preg_match('/^news\/([a-zA-Z0-9\-]+)$/', $route, $matches)) {
-    // Article Detail View
-    $_GET['slug'] = sanitize($matches[1]);
+elseif (preg_match('/^news\/([0-9]{4}-[0-9]{2}-[0-9]{2})\/([0-9]+)$/', $route, $matches)) {
+    // Article Detail View by Date and ID
+    $_GET['id'] = (int)$matches[2];
     include __DIR__ . '/frontend/pages/article.php';
 } 
 elseif (preg_match('/^category\/([a-zA-Z0-9\-]+)$/', $route, $matches)) {

@@ -17,7 +17,7 @@ try {
 
     // Retrieve comments by filtered status
     $stmt = $pdo->prepare("
-        SELECT c.*, n.title as news_title, n.slug as news_slug 
+        SELECT c.*, n.title as news_title, n.slug as news_slug, n.publish_date as news_publish_date, n.created_at as news_created_at 
         FROM comments c 
         JOIN news n ON c.news_id = n.id 
         WHERE c.status = ? 
@@ -84,7 +84,11 @@ try {
 
                             <!-- Article title -->
                             <td class="px-6 py-4 max-w-[150px] truncate">
-                                <a href="<?php echo BASE_URL . '/news/' . esc($com['news_slug']); ?>" target="_blank" class="hover:underline text-indigo-600 dark:text-indigo-400 font-medium"><?php echo esc($com['news_title']); ?></a>
+                                <a href="<?php echo get_news_url([
+                                    'news_id' => $com['news_id'],
+                                    'publish_date' => $com['news_publish_date'],
+                                    'created_at' => $com['news_created_at']
+                                ]); ?>" target="_blank" class="hover:underline text-indigo-600 dark:text-indigo-400 font-medium"><?php echo esc($com['news_title']); ?></a>
                             </td>
 
                             <!-- Content -->

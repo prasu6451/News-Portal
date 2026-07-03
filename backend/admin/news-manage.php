@@ -166,7 +166,7 @@ try {
                             <td class="px-6 py-4 text-right">
                                 <div class="flex items-center justify-end gap-3">
                                     <!-- View link -->
-                                    <a href="<?php echo BASE_URL . '/news/' . esc($post['slug']); ?>" target="_blank" class="p-1 rounded text-slate-400 hover:text-indigo-600" title="View Article">
+                                    <a href="<?php echo get_news_url($post); ?>" target="_blank" class="p-1 rounded text-slate-400 hover:text-indigo-600" title="View Article">
                                         <i class="fa-solid fa-eye text-xs"></i>
                                     </a>
 

@@ -147,7 +147,7 @@ try {
 
     // 3. Trending Articles (Sorted by views)
     $trendingStmt = $pdo->query("
-        SELECT n.title, n.slug, n.publish_date, c.name as cat_name 
+        SELECT n.id, n.title, n.slug, n.publish_date, c.name as cat_name 
         FROM news n 
         JOIN categories c ON n.category_id = c.id 
         WHERE n.status = 'published' 
@@ -207,7 +207,7 @@ try {
                                 <?php echo esc($heroArticle['cat_name']); ?>
                             </span>
                             <h2 class="text-xl sm:text-3xl font-extrabold tracking-tight line-clamp-2">
-                                <a href="<?php echo BASE_URL . '/news/' . esc($heroArticle['slug']); ?>" class="hover:text-indigo-400 transition-colors">
+                                <a href="<?php echo get_news_url($heroArticle); ?>" class="hover:text-indigo-400 transition-colors">
                                     <?php echo esc($heroArticle['title']); ?>
                                 </a>
                             </h2>
@@ -247,7 +247,7 @@ try {
                             <div class="space-y-1">
                                 <span class="text-[10px] font-bold uppercase text-indigo-600 dark:text-indigo-400"><?php echo esc($trend['cat_name']); ?></span>
                                 <h4 class="text-xs font-bold leading-tight text-slate-800 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400">
-                                    <a href="<?php echo BASE_URL . '/news/' . esc($trend['slug']); ?>"><?php echo esc($trend['title']); ?></a>
+                                    <a href="<?php echo get_news_url($trend); ?>"><?php echo esc($trend['title']); ?></a>
                                 </h4>
                                 <span class="text-[10px] text-slate-400 block"><?php echo date('M d, Y', strtotime($trend['publish_date'])); ?></span>
                             </div>
@@ -275,7 +275,7 @@ try {
                         <div class="space-y-1.5">
                             <span class="text-[9px] font-extrabold uppercase bg-indigo-100 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-400 px-2 py-0.5 rounded"><?php echo esc($sec['cat_name']); ?></span>
                             <h3 class="text-sm font-bold leading-tight text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                                <a href="<?php echo BASE_URL . '/news/' . esc($sec['slug']); ?>"><?php echo esc($sec['title']); ?></a>
+                                <a href="<?php echo get_news_url($sec); ?>"><?php echo esc($sec['title']); ?></a>
                             </h3>
                             <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2"><?php echo esc($sec['summary']); ?></p>
                         </div>
@@ -320,7 +320,7 @@ try {
                                         <span class="text-[10px] text-slate-400"><?php echo date('M d, Y', strtotime($post['publish_date'])); ?></span>
                                     </div>
                                     <h4 class="text-base font-bold text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-                                        <a href="<?php echo BASE_URL . '/news/' . esc($post['slug']); ?>"><?php echo esc($post['title']); ?></a>
+                                        <a href="<?php echo get_news_url($post); ?>"><?php echo esc($post['title']); ?></a>
                                     </h4>
                                     <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
                                         <?php echo esc($post['summary']); ?>

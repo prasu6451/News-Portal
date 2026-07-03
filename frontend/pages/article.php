@@ -7,9 +7,9 @@
 
 require_once dirname(dirname(dirname(__FILE__))) . '/backend/includes/functions.php';
 
-$slug = isset($_GET['slug']) ? sanitize($_GET['slug']) : '';
+$id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
-if (empty($slug)) {
+if ($id <= 0) {
     http_response_code(404);
     include dirname(__FILE__) . '/404.php';
     exit();
@@ -22,10 +22,10 @@ try {
         FROM news n 
         JOIN categories c ON n.category_id = c.id 
         JOIN users u ON n.user_id = u.id 
-        WHERE n.slug = ? AND (n.status = 'published' OR (n.status = 'scheduled' AND n.publish_date <= NOW()))
+        WHERE n.id = ? AND (n.status = 'published' OR (n.status = 'scheduled' AND n.publish_date <= NOW()))
         LIMIT 1
     ");
-    $articleStmt->execute([$slug]);
+    $articleStmt->execute([$id]);
     $article = $articleStmt->fetch();
 
     if (!$article) {
@@ -40,7 +40,7 @@ try {
 
     // 3. Fetch Related News (same category)
     $relatedStmt = $pdo->prepare("
-        SELECT title, slug, publish_date, views 
+        SELECT id, title, slug, publish_date, views 
         FROM news 
         WHERE category_id = ? AND id != ? AND status = 'published' 
         ORDER BY publish_date DESC LIMIT 3
@@ -206,13 +206,13 @@ require_once dirname(dirname(__FILE__)) . '/includes/header.php';
             <!-- Social sharing widgets -->
             <div class="flex items-center gap-3 border-t border-b border-slate-100 dark:border-slate-850 py-4">
                 <span class="text-xs font-bold text-slate-400">Share Report:</span>
-                <a href="https://www.facebook.com/sharer/sharer.php?u=<?php echo urlencode(BASE_URL . '/news/' . $article['slug']); ?>" target="_blank" class="p-2 rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white transition-colors text-xs" title="Share on Facebook">
+                <a href="https://www.facebook.com/sharer/sharer.php?u=<?php echo urlencode(get_news_url($article)); ?>" target="_blank" class="p-2 rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white transition-colors text-xs" title="Share on Facebook">
                     <i class="fa-brands fa-facebook-f w-4 text-center"></i>
                 </a>
-                <a href="https://twitter.com/intent/tweet?url=<?php echo urlencode(BASE_URL . '/news/' . $article['slug']); ?>&text=<?php echo urlencode($article['title']); ?>" target="_blank" class="p-2 rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white transition-colors text-xs" title="Share on Twitter">
+                <a href="https://twitter.com/intent/tweet?url=<?php echo urlencode(get_news_url($article)); ?>&text=<?php echo urlencode($article['title']); ?>" target="_blank" class="p-2 rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white transition-colors text-xs" title="Share on Twitter">
                     <i class="fa-brands fa-twitter w-4 text-center"></i>
                 </a>
-                <button onclick="navigator.clipboard.writeText('<?php echo BASE_URL . '/news/' . $article['slug']; ?>'); showToast('Article link copied to clipboard!', 'success')" class="p-2 rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white transition-colors text-xs cursor-pointer" title="Copy Link">
+                <button onclick="navigator.clipboard.writeText('<?php echo get_news_url($article); ?>'); showToast('Article link copied to clipboard!', 'success')" class="p-2 rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white transition-colors text-xs cursor-pointer" title="Copy Link">
                     <i class="fa-solid fa-link w-4 text-center"></i>
                 </button>
             </div>
@@ -287,7 +287,7 @@ require_once dirname(dirname(__FILE__)) . '/includes/header.php';
                         <?php foreach ($relatedNews as $rel): ?>
                             <div class="space-y-1">
                                 <h4 class="text-xs font-bold leading-snug hover:text-indigo-600 dark:hover:text-indigo-400">
-                                    <a href="<?php echo BASE_URL . '/news/' . esc($rel['slug']); ?>"><?php echo esc($rel['title']); ?></a>
+                                    <a href="<?php echo get_news_url($rel); ?>"><?php echo esc($rel['title']); ?></a>
                                 </h4>
                                 <span class="text-[9px] text-slate-400"><?php echo date('d M Y', strtotime($rel['publish_date'])); ?></span>
                             </div>

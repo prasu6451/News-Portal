@@ -98,7 +98,7 @@ try {
                 <label class="block text-xs font-semibold text-slate-550 dark:text-slate-400 mb-2">Full Article Content *</label>
                 <!-- CKEditor light stylesheet content wrapper override (forces dark text inside editor) -->
                 <div class="text-slate-900">
-                    <textarea name="content" id="articleBodyContent" rows="16" placeholder="Write full content here..." required 
+                    <textarea name="content" id="articleBodyContent" rows="16" placeholder="Write full content here..." 
                         class="w-full p-4 font-mono text-xs border border-slate-300 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-brand-500"><?php echo $article ? esc($article['content']) : ''; ?></textarea>
                 </div>
             </div>

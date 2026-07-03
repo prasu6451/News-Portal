@@ -171,7 +171,7 @@ require_once dirname(dirname(__FILE__)) . '/includes/header.php';
                                     <span class="text-[10px] text-slate-450 dark:text-slate-500"><?php echo date('d M Y', strtotime($post['publish_date'])); ?></span>
                                 </div>
                                 <h3 class="text-base font-bold leading-snug text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                                    <a href="<?php echo BASE_URL . '/news/' . esc($post['slug']); ?>"><?php echo esc($post['title']); ?></a>
+                                    <a href="<?php echo get_news_url($post); ?>"><?php echo esc($post['title']); ?></a>
                                 </h3>
                                 <p class="text-xs text-slate-550 dark:text-slate-400 line-clamp-2 leading-relaxed">
                                     <?php echo esc($post['summary']); ?>

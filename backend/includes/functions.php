@@ -285,4 +285,15 @@ function get_flash_message() {
     }
     return null;
 }
+
+/**
+ * Generate a safe, language-independent URL for a news article.
+ * Uses the date and post ID instead of language-specific slug fields.
+ */
+function get_news_url($article) {
+    if (empty($article)) return BASE_URL;
+    $date = !empty($article['publish_date']) ? date('Y-m-d', strtotime($article['publish_date'])) : date('Y-m-d', strtotime($article['created_at']));
+    $id = isset($article['id']) ? (int)$article['id'] : (isset($article['news_id']) ? (int)$article['news_id'] : 0);
+    return BASE_URL . '/news/' . $date . '/' . $id;
+}
 ?>
