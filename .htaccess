@@ -1,0 +1,43 @@
+# ----------------------------------------------------------------------
+# File: .htaccess
+# Location: .htaccess (Project Root)
+# Purpose: Apache configuration for clean URLs, security headers, and asset caching
+# ----------------------------------------------------------------------
+
+# 1. Security Settings
+# Disable directory indexing/browsing
+Options -Indexes
+
+# Protect sensitive file types
+<FilesMatch "\.(sql|log|ini|sh|bak|cfg|git|yml)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# 2. Rewrite Engine for Clean URLs
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Dynamic folder resolution (handles XAMPP subdirectories automatically)
+    # Allows physical files/directories to be accessed directly (CSS, JS, uploads, Admin scripts)
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+    
+    # Rewrite clean URLs to index.php for front controller routing
+    # Example: /news/slug -> index.php?route=news/slug
+    RewriteRule ^(.*)$ index.php?route=$1 [L,QSA]
+</IfModule>
+
+# 3. File upload limits adjustments (for media manager support)
+<IfModule mod_php.c>
+    php_value upload_max_filesize 32M
+    php_value post_max_size 32M
+    php_value max_execution_time 300
+    php_value max_input_time 300
+</IfModule>
